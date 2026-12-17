@@ -30,8 +30,8 @@
 .lh27SecurityCard button{min-width:130px;margin-top:14px}
 #secretRoom{min-height:75dvh;background:linear-gradient(145deg,#291d31,#4b2b46);border-radius:20px}
 #lh27RandomFullscreen{background:#e9a6c7;color:#351d31;font-weight:700}
-#lh27Viewer.lh27Fill #lh27FillTools{display:flex!important}
-#lh27Viewer.lh27Fill #lh27FillTools[hidden]{display:flex!important}
+#lh27Viewer.lh27Fill #lh27FillTools:not([hidden]){display:flex!important}
+#lh27Viewer.lh27Fill #lh27FillTools[hidden]{display:none!important}
 #lh27Viewer.lh27Fill #lh27FillTools{position:absolute;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right))}
 #lh27Viewer.lh27Fill #lh27FillTools button{min-height:42px;box-shadow:0 2px 12px #0008}
 #lh27ManualNext{background:#f6b7d0;color:#382034;font-weight:800}
@@ -240,7 +240,7 @@ function position(e){const rect=stage.getBoundingClientRect();return {x:e.client
 const gap=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
 function setFill(on, focus=true){
- fill=on;dialog.classList.toggle('lh27Fill',on);get('lh27FillTools').hidden=true;
+ fill=on;dialog.classList.toggle('lh27Fill',on);get('lh27FillTools').hidden=true;get('lh27FillTools').style.display='none';
  if(on){
    // Use the browser Fullscreen API where available so the viewer can use the full display area.
    const root=document.documentElement;
@@ -256,7 +256,7 @@ function setFill(on, focus=true){
  requestAnimationFrame(()=>{fit();if(focus && dialog.open)(on?stage:get('lh27Fill')).focus({preventScroll:true});});
 }
 function toggleFillTools(){
- if(fill){const el=get('lh27FillTools');el.hidden=!el.hidden;}
+ if(fill){const el=get('lh27FillTools');el.hidden=!el.hidden;el.style.display=el.hidden?'none':'flex';}
 }
 stage.addEventListener('pointerdown',e=>{
  if(pointers.size>=2)return;
